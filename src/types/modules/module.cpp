@@ -209,14 +209,14 @@ void Module::_addIterable(StructureSymbol* base, const Json& json)
 			{
 				auto type = accessJsonString(structureJson, "type");
 				if (_stringToSymbol(nullptr, type) != existingIterable->getStructuredElementType())
-					throw ModuleError("Colliding definitions of " + name + " attribute. Unxpected referenced type." + getPathsAsString());
+					throw ModuleError("Colliding definitions of " + name + " attribute. Unexpected referenced type." + getPathsAsString());
 			}
 			else if (kind == "struct")
 			{
 				if (structureJson.contains("attributes"))
 				{
 					if (!existingIterable->isStructured())
-						throw ModuleError("Colliding definitions of " + name + " attribute. Unxpected structured iterable." + getPathsAsString());
+						throw ModuleError("Colliding definitions of " + name + " attribute. Unexpected structured iterable." + getPathsAsString());
 					if (existingIterable->getElementType() != ExpressionType::Object)
 						throw ModuleError("Not object");
 					auto attributes = accessJsonArray(structureJson, "attributes");
@@ -283,7 +283,7 @@ void Module::_addFunctions(StructureSymbol* base, const Json& json)
 	auto name = accessJsonString(json, "name");
 	auto returnType = stringToExpressionType(accessJsonString(json, "return_type"));
 	if (!returnType)
-		throw ModuleError("Unknown function return type type '" + accessJsonString(json, "return_type") + "'");
+		throw ModuleError("Unknown function return type '" + accessJsonString(json, "return_type") + "'");
 
 	auto overloads = accessJsonArray(json, "overloads");
 	for (const auto& overload : overloads)
@@ -315,9 +315,9 @@ void Module::_addFunctions(StructureSymbol* base, const Json& json)
 /**
  * Creates a structure from supplied json
  * If base is supplied, this method either:
- *  - adds structure from json as an attribute of base and saves it to ref if supllied or
+ *  - adds structure from json as an attribute of base and saves it to ref if supplied or
  *  - it modifies already existing attribute of base with the same name.
- * If base is nullptr, this method constructs new Structure from supplied json and saves to ref if supllied
+ * If base is nullptr, this method constructs new Structure from supplied json and saves to ref if supplied
  *
  * @param ref pointer to where the Structure gets saved. Can be nullptr.
  * @param json structure supplied in json to be created ("kind": "struct")
@@ -435,7 +435,7 @@ void Module::_addValue(StructureSymbol* base, const Json& json)
 }
 
 /**
- * Handler method to controll unwrapping of the json based on its `kind` entry.
+ * Handler method to control unwrapping of the json based on its `kind` entry.
  *
  * @param json structure to be parsed
  * @param structure to be modified by adding attribute built according to the json content
@@ -490,7 +490,7 @@ void Module::_importJson(const Json& json)
 		throw ModuleError("Module name must be non-empty.");
 	else if (!_structure) // First iteration - need to create the structure.
 		_addStruct(nullptr, json, &_structure);
-	else if (_name != name) // Throws - name of the module must be the same accross the files.
+	else if (_name != name) // Throws - name of the module must be the same across the files.
 		throw ModuleError("Module name must be the same in all files, but " + name + " != " + _name + ".\n" + getPathsAsString());
 	else // _struct already created, need only to add new attributes
 	{
@@ -518,7 +518,7 @@ std::shared_ptr<Symbol> Module::_stringToSymbol (const std::shared_ptr<Symbol>& 
 	if (!base)
 	{
 		if (_structure->getName() != current_attribute)
-			throw ModuleError("Unaccessible namespace. You can reference objects only from the same module." + getPathsAsString());
+			throw ModuleError("Inaccessible namespace. You can reference objects only from the same module." + getPathsAsString());
 
 		if (!next_attribute.empty())
 			return _stringToSymbol(_structure, next_attribute);
@@ -568,14 +568,14 @@ void Module::_addObjectToBase(Symbol* base, std::shared_ptr<Symbol> newAttribute
 				if (auto structure = dynamic_cast<StructureSymbol*>(base))
 					structure->addAttribute(newAttribute);
 				else
-					throw ModuleError("Base could not be casted to a structure." + getPathsAsString());
+					throw ModuleError("Base could not be cast to a structure." + getPathsAsString());
 				break;
 			case Symbol::Type::Array:
 			case Symbol::Type::Dictionary:
 				if (auto iterable = dynamic_cast<IterableSymbol*>(base))
 					iterable->setStructuredElementType(newAttribute);
 				else
-					throw ModuleError("Base could not be casted to an iterable." + getPathsAsString());
+					throw ModuleError("Base could not be cast to an iterable." + getPathsAsString());
 				break;
 			default:
 				throw ModuleError("Base type has to be a structure or an iterable." + getPathsAsString());

@@ -454,7 +454,7 @@ bool YaraFile::hasRuleWithPrefix(const std::string& prefix) const
 
 /**
  * Expands specified rule prefix to a list of rule names that match this prefix
- * and also preced the origin rule. No wildcard can match succeeding rules from the
+ * and also precede the origin rule. No wildcard can match succeeding rules from the
  * origin so all of those will be ignored.
  *
  * @param prefix Prefix of the rule.

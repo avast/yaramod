@@ -163,7 +163,7 @@ protected:
 	void checkStringModifier(const std::vector<std::shared_ptr<StringModifier>>& previousMods, const std::shared_ptr<StringModifier>& newMod);
 	/// @}
 
-	/// @name Methods for parser maintainance
+	/// @name Methods for parser maintenance
 	/// @{
 	void defineTokens();
 	void defineGrammar();

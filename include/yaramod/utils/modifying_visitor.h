@@ -66,7 +66,7 @@ private:
  * 2. non nullptr - Returning valid instance of Expression means replace this AST node with the one I returned you.
  * 3. VisitAction::Delete - Delete this AST node.
  *
- * You can of course override this behavior by providing your own implementaion of each visit()
+ * You can of course override this behavior by providing your own implementation of each visit()
  * method but this is the default one. If you want to override some part of the logic but fall-back
  * to the default handling if the AST node does not meet your criteria, you can do that by calling
  * defaultHandler() and passing it the current expression together with results from visited child nodes.
@@ -82,7 +82,7 @@ public:
 	 * The same expression as originally passed is returned in case of no change to the current AST node.
 	 * If the AST node should be deleted, `whenDeleted` is returned.
 	 *
-	 * @return New expresion or `whenDeleted`.
+	 * @return New expression or `whenDeleted`.
 	 */
 	Expression::Ptr modify(const Expression::Ptr& expr, Expression::Ptr whenDeleted = nullptr)
 	{
@@ -912,7 +912,7 @@ public:
 		auto oldAfterLast = context.oldAfterLast();
 		// remove old tokens which has not been moved away by builder
 		oldTokenStream->erase(std::next(oldBeforeFirst), oldAfterLast);
-		// transfer builded tokens
+		// transfer built tokens
 		oldTokenStream->moveAppend(oldAfterLast, new_expression->getTokenStream());
 		new_expression->setTokenStream(oldTokenStream);
 	}

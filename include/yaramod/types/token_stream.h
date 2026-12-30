@@ -15,7 +15,7 @@
 namespace yaramod {
 
 /**
- * A container storing all parsed tokens. Formated text of the parsed input is accessible with getText method or <<operator.
+ * A container storing all parsed tokens. Formatted text of the parsed input is accessible with getText method or <<operator.
  */
 class TokenStream
 {
@@ -162,7 +162,7 @@ public:
 	void setNewLineChar(std::string line) { _new_line_style = std::move(line); }
 	/// @}
 
-	/// @name Reseting method
+	/// @name Resetting method
 	void clear();
 	/// @}
 protected:

@@ -115,7 +115,7 @@ public:
 	/// @}
 
 	/*
-	* Move appends all tokens that the `new_expression` referes to inside of local _tokenStream.
+	* Move appends all tokens that the `new_expression` refers to inside of local _tokenStream.
 	* The tokens this expression refers to are replaced by the stolen tokens of `new_expression.`
 	*/
 	void exchangeTokens(Expression* new_expression)
