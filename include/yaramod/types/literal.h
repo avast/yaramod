@@ -36,7 +36,7 @@ class Literal
 public:
 
 	using ReferenceType = const Literal*;
-	/// @name Costructors
+	/// @name Constructors
 	/// @{
 	Literal() { assert(is<std::string>()); };
 	explicit Literal(const char* value, const std::optional<std::string>& formated_value = std::nullopt);

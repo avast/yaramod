@@ -1031,7 +1031,7 @@ void TokenStream::getTextProcedure(PrintHelper& helper, std::stringstream* os, b
 				&& !(current == TokenType::ID_WILDCARD && next == TokenType::ID_WILDCARD)
 				// Function followed by ( should not have space in between
 				&& !(current == TokenType::FUNCTION_SYMBOL && next == TokenType::FUNCTION_CALL_LP)
-				// Immediatelly after ( shoudl not be a space
+				// Immediately after ( should not be a space
 				&& current != TokenType::FUNCTION_CALL_LP
 				// Immediately before ) should not be a space
 				&& next != TokenType::FUNCTION_CALL_RP

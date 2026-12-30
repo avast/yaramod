@@ -8,7 +8,7 @@ Formatting that is designed well can also help you catch problems in your rulese
 * Use of TABs
 * ``{`` and ``}`` on their own lines
 * ``meta``, ``strings`` and ``condition`` indented once
-* Their contents idented twice
+* Their contents indented twice
 * New lines when using ``and``, ``or``, ``(`` and ``)`` in condition
 * Comments that are on the consecutive lines are properly aligned
 * Single space in every other place wher you can put multiple whitespaces

@@ -17,7 +17,7 @@ namespace yaramod {
  * Its main purpose is just to traverse AST and collect information from it. Even though
  * each visit() method has return value same as with ModifyingVisitor it should be only
  * used to pass around information when collecting data, not directly for modification
- * of AST. If you implement all the logic of modification youself, you can do that but there
+ * of AST. If you implement all the logic of modification yourself, you can do that but there
  * is no reason to do it on your own and not use ModifyingVisitor.
  */
 class ObservingVisitor : public Visitor

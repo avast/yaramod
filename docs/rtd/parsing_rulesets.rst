@@ -255,7 +255,7 @@ condition. To ease this all, we have adopted similar approach as LLVM and provid
 
 .. note::
 
-  If you are not faimilar with this kind of design pattern, just imagine that there are several types of expressions and statements that can be in the condition (integers, logical operations, arithmetic operations, ...).
+  If you are not familiar with this kind of design pattern, just imagine that there are several types of expressions and statements that can be in the condition (integers, logical operations, arithmetic operations, ...).
   You want to perform *your operation* on all of them, taking their type into account. With visitor design pattern, you just define *your operation* for each type of expression or statement and that's it. You then
   *visit* each node of abstract syntax tree with *your operation* which is performed there.
 
@@ -370,7 +370,7 @@ All of these provide method ``getVariable()`` (``variable`` in Python) to return
 All of these provide method ``getSymbol()`` (``symbol`` in Python) to return symbol of an associated identifier.
 
   * ``IdExpression`` - refers to identifier (``rule1``, ``pe``)
-  * ``StructAccessExpression`` - refers to ``.`` operator for accessing structure memebers (``pe.number_of_sections``)
+  * ``StructAccessExpression`` - refers to ``.`` operator for accessing structure members (``pe.number_of_sections``)
   * ``ArrayAccessExpression`` - refers to ``[]`` operator for accessing items in arrays (``pe.sections[0]``)
   * ``FunctionCallExpression`` - refers to function call (``pe.exports("ExitProcess")``)
 
@@ -482,7 +482,7 @@ object location within the parsed file.
             print(f'[{start.line}, {start.column}] - [{end.line}, {end.column}]')
 
 Token exposes the `Location` which consists of two `Positions`: `begin` and
-`end`.  `Position` represents a position of charater within the parsed file
+`end`.  `Position` represents a position of character within the parsed file
 given by `line` and `column`.  Currently supported token getters are:
 
 .. list-table:: Supported token getters

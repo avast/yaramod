@@ -33,12 +33,12 @@ Then you have two options on how to supply the modules to yaramod depending on y
 
 * Supply the directory, where the custom modules are stored, to ``Yaramod`` constructor with parameter *modules directory* as described in the ``Yaramod instance`` section. This means yaramod will load modules from specified directory instead of the directory, where the default upstream modules are specified.
 
-* Supply the paths to the modules through environmental variable ``YARAMOD_MODULE_SPEC_PATH`` or ``YARAMOD_MODULE_SPEC_PATH_EXCLUSIVE``: Setting ``YARAMOD_MODULE_SPEC_PATH="<path to first module>:<path to second module>:<path to third module>"`` means that you want to use the default YARA modules together with three aditional module specifications. Any number of paths separated by colon can be specified here. When the ``YARAMOD_MODULE_SPEC_PATH_EXCLUSIVE`` environmental variable is set instead, yaramod will only consider the custom modules and no other modules will be available. Note, that when both variables are set yaramod throws an error.
+* Supply the paths to the modules through environmental variable ``YARAMOD_MODULE_SPEC_PATH`` or ``YARAMOD_MODULE_SPEC_PATH_EXCLUSIVE``: Setting ``YARAMOD_MODULE_SPEC_PATH="<path to first module>:<path to second module>:<path to third module>"`` means that you want to use the default YARA modules together with three additional module specifications. Any number of paths separated by colon can be specified here. When the ``YARAMOD_MODULE_SPEC_PATH_EXCLUSIVE`` environmental variable is set instead, yaramod will only consider the custom modules and no other modules will be available. Note, that when both variables are set yaramod throws an error.
 
-* You can combine the two options and load modules from specified directory and additionaly some modules specified via ``YARAMOD_MODULE_SPEC_PATH``.
+* You can combine the two options and load modules from specified directory and additionally some modules specified via ``YARAMOD_MODULE_SPEC_PATH``.
 
-When yaramod gets multiple different jsons describing the same module, it merges both specifications and builds module with functionality of boths specifications.
-We can merge structures, functions, add overloads of functions and more. An exception is thrown when there is type inconsistence or other conflict between the two specifications.
+When yaramod gets multiple different jsons describing the same module, it merges both specifications and builds module with functionality of both specifications.
+We can merge structures, functions, add overloads of functions and more. An exception is thrown when there is type inconsistency or other conflict between the two specifications.
 
 VirusTotal symbols
 ==================

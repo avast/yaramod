@@ -2573,7 +2573,7 @@ void ParserDriver::initialize()
  * Constructor.
  *
  * @param moduleDirectory determines a directory for additional YARA modules to be added
- * @param features determines iff we want to use aditional Avast-specific symbols or VirusTotal-specific symbols in the imported modules
+ * @param features determines iff we want to use additional Avast-specific symbols or VirusTotal-specific symbols in the imported modules
  */
 ParserDriver::ParserDriver(Features features, const std::string& moduleDirectory)
 	: _strLiteral(), _indent(), _comment(), _regexpClass(), _parser(), _sectionStrings(false),

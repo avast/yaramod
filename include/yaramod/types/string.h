@@ -116,7 +116,7 @@ public:
 		if (_mods.empty())
 			return {};
 
-		// ASCII is the only modifier, it that case don't write anything
+		// ASCII is the only modifier, in that case don't write anything
 		auto asciiItr = _mods.find(StringModifier::Type::Ascii);
 		if (asciiItr != _mods.end() && _mods.size() == 1u)
 			return {};

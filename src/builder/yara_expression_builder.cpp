@@ -479,7 +479,7 @@ YaraExpressionBuilder& YaraExpressionBuilder::call(const std::vector<YaraExpress
  * Puts comment in front of the expression.
  *
  * @param message The comment message.
- * @param multiline If set, the commet will be multiline.
+ * @param multiline If set, the comment will be multiline.
  * @param indent Additional indent added to the indentation computed by the autoformatter.
  *
  * @return Builder.
@@ -494,7 +494,7 @@ YaraExpressionBuilder& YaraExpressionBuilder::comment(const std::string& message
  * Puts comment behind the expression.
  *
  * @param message The comment message.
- * @param multiline If set, the commet will be multiline.
+ * @param multiline If set, the comment will be multiline.
  * @param indent Additional indent added to the indentation computed by the autoformatter.
  *
  * @return Builder.
